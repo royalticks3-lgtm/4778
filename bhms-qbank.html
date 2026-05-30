@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BHMS Question Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #060612;
+  --bg2: #0a0a1a;
+  --surface: rgba(255,255,255,0.04);
+  --surface2: rgba(255,255,255,0.07);
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #f0eeff;
+  --text2: #9891b8;
+  --text3: #5e587a;
+  --amber: #f59e0b;
+  --amber2: #fbbf24;
+  --violet: #8b5cf6;
+  --violet2: #a78bfa;
+  --cyan: #06b6d4;
+  --rose: #f43f5e;
+  --green: #10b981;
+  --orange: #fb923c;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* BG MESH */
+.bg-mesh{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% 0%, rgba(139,92,246,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 20%, rgba(6,182,212,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 50% 100%, rgba(245,158,11,0.06) 0%, transparent 60%);
+}
+.noise{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* WRAP */
+.wrap{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:0 16px 80px;}
+
+/* HEADER */
+.header{
+  text-align:center;padding:40px 0 28px;
+}
+.header-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);
+  border-radius:20px;padding:5px 14px;font-size:11px;font-weight:500;
+  color:var(--violet2);letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:16px;
+  animation:fadeDown .6s ease both;
+}
+.pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--violet2);
+  animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.7);}}
+
+.header h1{
+  font-family:'Syne',sans-serif;font-size:clamp(22px,6vw,28px);font-weight:800;
+  line-height:1.15;letter-spacing:-.02em;
+  background:linear-gradient(135deg,#fff 0%,#c4b5fd 40%,#fbbf24 80%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:fadeDown .6s .1s ease both;
+}
+.header p{
+  margin-top:8px;font-size:13px;color:var(--text2);font-weight:300;
+  animation:fadeDown .6s .2s ease both;
+}
+
+/* STAT PILLS */
+.stat-row{
+  display:flex;gap:8px;justify-content:center;margin-top:20px;flex-wrap:wrap;
+  animation:fadeDown .6s .3s ease both;
+}
+.stat-pill{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:8px 16px;text-align:center;
+}
+.stat-pill .num{
+  font-family:'Syne',sans-serif;font-size:20px;font-weight:700;
+  background:linear-gradient(135deg,var(--amber2),var(--orange));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-pill .lbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-top:1px;}
+
+/* MARK TABS */
+.tabs{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;
+  margin:24px 0;
+  animation:fadeUp .6s .35s ease both;
+}
+.tab{
+  position:relative;border-radius:16px;padding:14px 8px;
+  text-align:center;cursor:pointer;border:1px solid var(--border);
+  background:var(--surface);
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);
+  overflow:hidden;
+}
+.tab::before{
+  content:'';position:absolute;inset:-1px;border-radius:17px;
+  background:var(--tab-glow,transparent);opacity:0;
+  transition:opacity .3s;z-index:0;
+}
+.tab.active::before{opacity:1;}
+.tab-inner{position:relative;z-index:1;}
+.tab-count{
+  font-family:'Syne',sans-serif;font-size:22px;font-weight:800;
+  background:var(--tab-grad,linear-gradient(135deg,#fff,#ccc));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.tab-label{font-size:11px;color:var(--text2);margin-top:2px;font-weight:500;}
+.tab-sub{font-size:10px;color:var(--text3);margin-top:1px;}
+
+.tab-15{--tab-grad:linear-gradient(135deg,#f43f5e,#fb923c);--tab-glow:linear-gradient(135deg,rgba(244,63,94,0.25),rgba(251,146,60,0.15));}
+.tab-5 {--tab-grad:linear-gradient(135deg,#8b5cf6,#06b6d4);--tab-glow:linear-gradient(135deg,rgba(139,92,246,0.25),rgba(6,182,212,0.15));}
+.tab-2 {--tab-grad:linear-gradient(135deg,#10b981,#06b6d4);--tab-glow:linear-gradient(135deg,rgba(16,185,129,0.25),rgba(6,182,212,0.15));}
+
+.tab.active{
+  transform:translateY(-3px);
+  box-shadow:0 8px 32px -4px var(--tab-shadow,rgba(139,92,246,0.3));
+  border-color:var(--tab-border,rgba(139,92,246,0.4));
+}
+.tab-15.active{--tab-shadow:rgba(244,63,94,0.35);--tab-border:rgba(244,63,94,0.4);}
+.tab-5.active {--tab-shadow:rgba(139,92,246,0.35);--tab-border:rgba(139,92,246,0.4);}
+.tab-2.active {--tab-shadow:rgba(16,185,129,0.35);--tab-border:rgba(16,185,129,0.4);}
+
+/* STICKY FILTERS */
+.sticky-zone{
+  position:sticky;top:0;z-index:50;
+  padding:12px 0 8px;
+  background:linear-gradient(to bottom,rgba(6,6,18,0.98) 80%,transparent);
+  backdrop-filter:blur(12px);
+}
+
+/* SEARCH */
+.search-wrap{position:relative;margin-bottom:10px;}
+.search-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.4;}
+.search-wrap input{
+  width:100%;background:var(--surface2);border:1px solid var(--border2);
+  border-radius:14px;padding:12px 14px 12px 42px;
+  font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);
+  outline:none;transition:all .2s;
+}
+.search-wrap input::placeholder{color:var(--text3);}
+.search-wrap input:focus{
+  border-color:rgba(139,92,246,0.5);
+  box-shadow:0 0 0 3px rgba(139,92,246,0.1);
+  background:rgba(255,255,255,0.08);
+}
+
+/* FREQ PILLS */
+.freq-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;}
+.freq-row::-webkit-scrollbar{display:none;}
+.fpill{
+  flex-shrink:0;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:500;
+  border:1px solid var(--border);background:var(--surface);color:var(--text2);
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.fpill:hover{border-color:var(--border2);color:var(--text);}
+.fpill.active{
+  background:rgba(139,92,246,0.2);border-color:rgba(139,92,246,0.5);
+  color:var(--violet2);box-shadow:0 0 12px -2px rgba(139,92,246,0.3);
+}
+
+/* META ROW */
+.meta-row{
+  display:flex;justify-content:space-between;align-items:center;
+  margin:14px 0 10px;font-size:12px;color:var(--text3);
+}
+.meta-row span b{color:var(--text2);}
+.sort-btn{
+  display:flex;align-items:center;gap:4px;cursor:pointer;
+  color:var(--text2);font-size:12px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:4px 10px;
+}
+
+/* CARDS */
+.cards{display:flex;flex-direction:column;gap:10px;}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  transition:all .25s ease;
+  animation:fadeUp .4s ease both;
+}
+.card:hover{
+  border-color:var(--border2);
+  box-shadow:0 4px 24px -4px rgba(0,0,0,0.4);
+  transform:translateY(-1px);
+}
+.card.expanded{
+  border-color:rgba(245,158,11,0.25);
+  box-shadow:0 0 0 1px rgba(245,158,11,0.1), 0 8px 32px -4px rgba(0,0,0,0.5);
+}
+
+.card-head{
+  display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.card-left{display:flex;align-items:center;gap:10px;flex:1;min-width:0;}
+.priority-dot{
+  width:8px;height:8px;border-radius:50%;flex-shrink:0;
+  box-shadow:0 0 6px currentColor;
+}
+.dot-high{color:#f43f5e;background:#f43f5e;}
+.dot-med {color:#f59e0b;background:#f59e0b;}
+.dot-low {color:#10b981;background:#10b981;}
+
+.card-topic{
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:600;
+  color:var(--text);line-height:1.3;flex:1;
+}
+
+.card-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+
+.rep-badge{
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;
+  padding:4px 10px;border-radius:20px;
+  background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);
+  color:var(--amber2);white-space:nowrap;
+}
+.rep-badge.high{background:rgba(244,63,94,0.15);border-color:rgba(244,63,94,0.3);color:#fb7185;}
+.rep-badge.med {background:rgba(245,158,11,0.15);border-color:rgba(245,158,11,0.3);color:var(--amber2);}
+.rep-badge.low {background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.25);color:#34d399;}
+
+.chevron{
+  width:20px;height:20px;border-radius:50%;
+  background:var(--surface2);display:flex;align-items:center;justify-content:center;
+  transition:transform .3s ease;color:var(--text3);flex-shrink:0;
+}
+.chevron.open{transform:rotate(180deg);}
+
+.card-body{
+  overflow:hidden;
+  max-height:0;
+  transition:max-height .35s cubic-bezier(.4,0,.2,1);
+}
+.card-body.open{max-height:500px;}
+
+.card-inner{padding:0 16px 16px;}
+.divider{height:1px;background:var(--border);margin-bottom:14px;}
+
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+.info-box{
+  background:rgba(0,0,0,0.2);border:1px solid var(--border);
+  border-radius:12px;padding:10px;
+}
+.info-box .ib-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+.info-box .ib-val{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text);}
+.info-box .ib-val.amber{color:var(--amber2);}
+.info-box .ib-val.rose{color:#fb7185;}
+.info-box .ib-val.green{color:#34d399;}
+.info-box .ib-val.violet{color:var(--violet2);}
+
+.years-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
+.years-wrap{display:flex;flex-wrap:wrap;gap:5px;}
+.year-chip{
+  font-size:11px;font-weight:500;
+  padding:4px 10px;border-radius:8px;
+  background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);
+  color:var(--violet2);
+}
+
+/* PRIORITY BADGE IN CARD */
+.priority-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;
+  padding:3px 8px;border-radius:6px;
+}
+.pb-high{background:rgba(244,63,94,0.12);color:#fb7185;border:1px solid rgba(244,63,94,0.2);}
+.pb-med {background:rgba(245,158,11,0.12);color:var(--amber2);border:1px solid rgba(245,158,11,0.2);}
+.pb-low {background:rgba(16,185,129,0.1);color:#34d399;border:1px solid rgba(16,185,129,0.18);}
+
+/* EMPTY STATE */
+.empty{
+  text-align:center;padding:60px 20px;
+  animation:fadeUp .4s ease both;
+}
+.empty-icon{font-size:48px;margin-bottom:16px;opacity:.3;}
+.empty h3{font-family:'Syne',sans-serif;font-size:18px;color:var(--text2);margin-bottom:8px;}
+.empty p{font-size:13px;color:var(--text3);}
+
+/* LOADER */
+.loader{
+  display:flex;justify-content:center;padding:40px;
+}
+.loader-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--violet2);
+  margin:0 4px;
+  animation:bounce .8s ease-in-out infinite;
+}
+.loader-dot:nth-child(2){animation-delay:.15s;}
+.loader-dot:nth-child(3){animation-delay:.3s;}
+@keyframes bounce{0%,80%,100%{transform:translateY(0);}40%{transform:translateY(-10px);}}
+
+/* SECTION HEADER */
+.section-header{
+  display:flex;align-items:center;gap:10px;margin-bottom:16px;
+  animation:fadeUp .4s .1s ease both;
+}
+.section-line{flex:1;height:1px;background:var(--border);}
+.section-title{
+  font-family:'Syne',sans-serif;font-size:12px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;
+  padding:4px 12px;border-radius:20px;
+  background:var(--surface2);border:1px solid var(--border2);
+  color:var(--text2);
+}
+
+/* ANIMATIONS */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+/* FOOTER */
+.footer{
+  text-align:center;padding:32px 0 0;font-size:11px;color:var(--text3);
+  animation:fadeUp .6s .5s ease both;
+}
+.footer span{color:var(--text2);}
+
+/* COUNTER ANIM */
+.count-anim{display:inline-block;animation:countPop .4s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes countPop{from{opacity:0;transform:scale(.5);}to{opacity:1;transform:scale(1);}}
+</style>
+</head>
+<body>
+<div class="bg-mesh"></div>
+<div class="noise"></div>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-badge">
+      <div class="pulse-dot"></div>
+      Tamil Nadu Dr. MGR Medical University
+    </div>
+    <h1>BHMS Organon &amp;<br/>Philosophy Q-Bank</h1>
+    <p>Repeated Questions · All Papers Combined · Cross-Verified</p>
+
+    <div class="stat-row" id="statRow">
+      <div class="stat-pill">
+        <div class="num" id="totalTopics">0</div>
+        <div class="lbl">Total Topics</div>
+      </div>
+      <div class="stat-pill">
+        <div class="num" id="totalAppear">0</div>
+        <div class="lbl">Appearances</div>
+      </div>
+      <div class="stat-pill">
+        <div class="num" id="highPriority">0</div>
+        <div class="lbl">High Priority</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARK TABS -->
+  <div class="tabs">
+    <div class="tab tab-15 active" onclick="setTab('15')" id="tab-15">
+      <div class="tab-inner">
+        <div class="tab-count" id="cnt-15">—</div>
+        <div class="tab-label">15 Marks</div>
+        <div class="tab-sub">Essay</div>
+      </div>
+    </div>
+    <div class="tab tab-5" onclick="setTab('5')" id="tab-5">
+      <div class="tab-inner">
+        <div class="tab-count" id="cnt-5">—</div>
+        <div class="tab-label">5 Marks</div>
+        <div class="tab-sub">Short Notes</div>
+      </div>
+    </div>
+    <div class="tab tab-2" onclick="setTab('2')" id="tab-2">
+      <div class="tab-inner">
+        <div class="tab-count" id="cnt-2">—</div>
+        <div class="tab-label">2 Marks</div>
+        <div class="tab-sub">Short Ans</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY ZONE -->
+  <div class="sticky-zone">
+    <div class="search-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Search topics…" oninput="applyFilters()"/>
+    </div>
+    <div class="freq-row" id="freqRow">
+      <div class="fpill active" onclick="setFreq('all',this)">All</div>
+      <div class="fpill" onclick="setFreq('6+',this)">6× &amp; above</div>
+      <div class="fpill" onclick="setFreq('4-5',this)">4–5×</div>
+      <div class="fpill" onclick="setFreq('3',this)">3×</div>
+      <div class="fpill" onclick="setFreq('1-2',this)">1–2×</div>
+    </div>
+  </div>
+
+  <!-- META -->
+  <div class="meta-row">
+    <span>Showing <b id="showCount">0</b> topics · <b id="showAppear">0</b> appearances</span>
+    <div class="sort-btn" onclick="toggleSort()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M3 6h18M7 12h10M11 18h2"/>
+      </svg>
+      <span id="sortLabel">Freq ↓</span>
+    </div>
+  </div>
+
+  <!-- CARDS CONTAINER -->
+  <div id="cardsWrap"></div>
+
+  <div class="footer">
+    Built for <span>BHMS Final Year</span> · All 4 Papers · 2009–2024
+  </div>
+
+</div>
+
+<script>
+/* ═══════════════════════ DATA ═══════════════════════ */
+const DATA = {
+  "15": [
+    {topic:"Psora – Evolution / Concept / Characteristics / Treatment",repeats:8,priority:"High",years:["Dec-20","Sep-21","Feb-22","May-22","Jun-23","Jan-24","Feb-16","Aug-16"]},
+    {topic:"Simple Substance – Qualities & Nature (Kent)",repeats:6,priority:"High",years:["Feb-09","Feb-10","Feb-15","Dec-20","Sep-21","Jan-24"]},
+    {topic:"Scope of Homoeopathy",repeats:4,priority:"High",years:["Aug-13","Aug-14","Feb-20","Aug-18"]},
+    {topic:"Remedy Reaction / Prognosis after Medicine",repeats:4,priority:"High",years:["Aug-15","Aug-17","Feb-13","Aug-14"]},
+    {topic:"Prophylaxis in Homoeopathy",repeats:4,priority:"High",years:["Aug-09","Feb-13","Aug-14","Feb-20"]},
+    {topic:"Kent's 12 Observations & Follow-up Treatment",repeats:4,priority:"High",years:["Feb-09","May-22","Aug-12","Feb-17"]},
+    {topic:"Mental Disease – Types & Treatment",repeats:4,priority:"High",years:["Dec-20","Aug-16","Dec-20(LR)","Sep-21"]},
+    {topic:"One-Sided Disease – Types & Management",repeats:4,priority:"High",years:["Feb-22","Feb-18","Aug-16","Aug-15"]},
+    {topic:"Second Prescription – Types",repeats:4,priority:"High",years:["Feb-15","Feb-17","Oct-22","Dec-22"]},
+    {topic:"Case Taking Method",repeats:3,priority:"High",years:["Jun-23","May-22","Aug-17"]},
+    {topic:"Chronic Disease – Theory / Evolution",repeats:3,priority:"High",years:["Dec-20","Sep-21","Feb-19"]},
+    {topic:"General Pathology of Homoeopathy",repeats:3,priority:"High",years:["Aug-10","Aug-12","Feb-16"]},
+    {topic:"Homoeopathic Aggravation – Concept & Reduction",repeats:3,priority:"High",years:["May-22","Aug-17","Sep-21"]},
+    {topic:"Intermittent Disease – Types & Treatment",repeats:3,priority:"High",years:["Jan-24","Feb-16","Aug-19"]},
+    {topic:"Logic of Homoeopathy",repeats:3,priority:"High",years:["Dec-22","Sep-21","Oct-22"]},
+    {topic:"Sycosis – Salient Features / Manifestations",repeats:3,priority:"High",years:["Feb-09","Aug-09","Aug-13"]},
+    {topic:"Selection of Potency & Repetition of Dose",repeats:2,priority:"Medium",years:["Feb-17","Feb-13"]},
+    {topic:"Susceptibility",repeats:2,priority:"Medium",years:["Feb-10","Aug-18"]},
+    {topic:"Deflected Current",repeats:2,priority:"Medium",years:["Aug-10","Aug-12"]},
+    {topic:"Vital Force Theory",repeats:2,priority:"Medium",years:["Dec-20(LR)","Dec-20"]},
+    {topic:"Modus Operandi of Homoeopathic Cure",repeats:2,priority:"Medium",years:["Jan-24","Aug-10"]},
+    {topic:"Antipsoric Management – Mental / Intermittent / Alternating",repeats:2,priority:"Medium",years:["May-22","Dec-22"]},
+    {topic:"Miasmatic Cause – Mode of Infection & Pathogenesis",repeats:2,priority:"Medium",years:["Sep-21","Oct-22"]},
+    {topic:"Hahnemannian vs Modern Classification of Disease",repeats:2,priority:"Medium",years:["Aug-10","Feb-15"]},
+    {topic:"Renewed Dynamization Method",repeats:2,priority:"Medium",years:["Aug-10","Aug-15"]},
+    {topic:"Dynamic Pharmacology – Rational Evaluation",repeats:2,priority:"Medium",years:["Aug-11","Feb-15"]},
+    {topic:"Clinical Histories – Importance",repeats:2,priority:"Medium",years:["Aug-14","Feb-14"]},
+    {topic:"Palliation – Concept, Types, Consequences",repeats:2,priority:"Medium",years:["Aug-19","Feb-09"]},
+    {topic:"Greek Medicine & Principles",repeats:2,priority:"Medium",years:["Feb-18","Feb-19"]},
+    {topic:"Constitution, Temperament & Diathesis",repeats:2,priority:"Medium",years:["Feb-20","Feb-10"]},
+    {topic:"Art of Case Taking",repeats:2,priority:"Medium",years:["Aug-17","Feb-20"]},
+    {topic:"Physician – Qualities & Knowledge",repeats:2,priority:"Medium",years:["Feb-22","Sep-21"]},
+    {topic:"\"There are no diseases, but sick people\"",repeats:2,priority:"Medium",years:["Sep-21","Oct-22"]},
+    {topic:"Suppression of External Lesions & Chronic Internal Maladies",repeats:2,priority:"Medium",years:["Aug-18","Aug-16"]},
+    {topic:"Comparative Miasmatic Concept of Psora – Kent vs Roberts",repeats:1,priority:"Low",years:["Feb-16"]},
+    {topic:"Knowledge of Medicines – Richard Hughes",repeats:1,priority:"Low",years:["May-22"]},
+    {topic:"Homoeopathy & Fundamental Laws",repeats:1,priority:"Low",years:["Feb-14"]},
+    {topic:"Genius of Homoeopathy",repeats:1,priority:"Low",years:["Feb-14"]},
+    {topic:"Five Considerations for Choice of Dose",repeats:1,priority:"Low",years:["Aug-13"]},
+    {topic:"Bacteria are the Results of Disease",repeats:1,priority:"Low",years:["Feb-13"]},
+    {topic:"Modern Medication & Homoeopathic Principles",repeats:1,priority:"Low",years:["Aug-13"]},
+    {topic:"Doctrine of Signature",repeats:1,priority:"Low",years:["Feb-19"]},
+    {topic:"\"The House Which the Man Lives In\"",repeats:1,priority:"Low",years:["Feb-18"]},
+    {topic:"Hahnemann's Contributions to Medicine",repeats:1,priority:"Low",years:["Feb-19"]},
+    {topic:"Kent & Boenninghausen – Life & Contributions",repeats:1,priority:"Low",years:["Aug-19"]},
+    {topic:"Homoeopathy – Science & Art",repeats:1,priority:"Low",years:["Feb-18"]},
+    {topic:"Role of Mental Disposition in Treatment",repeats:1,priority:"Low",years:["Dec-20"]},
+  ],
+  "5": [
+    {topic:"Sycotic Miasm – Characteristics / Mental / Skin / Complication",repeats:7,priority:"High",years:["Feb-09","Feb-10","Aug-15","Feb-22","Aug-22","Feb-16","Aug-22(1022)"]},
+    {topic:"Logic / Inductive Logic",repeats:7,priority:"High",years:["Feb-09","Aug-21","May-22","Aug-16","Feb-17","Jun-23","Oct-22"]},
+    {topic:"Suppression",repeats:6,priority:"High",years:["Dec-22","May-22","Jan-24","Feb-18","Aug-19","Oct-22"]},
+    {topic:"Psora – Deficiency / Latent / Occidental",repeats:6,priority:"High",years:["Feb-16","Aug-16","Jun-23","Sep-21","Aug-22","Oct-22"]},
+    {topic:"Tubercular Miasm – Characteristics / Indications",repeats:6,priority:"High",years:["Feb-09","Aug-09","Dec-20","Sep-21","May-22","Jun-23"]},
+    {topic:"Temperament – Types",repeats:6,priority:"High",years:["Feb-09","Aug-09","Feb-12","Aug-12","Feb-16","Dec-22"]},
+    {topic:"Susceptibility / Nature of Susceptibility",repeats:6,priority:"High",years:["Feb-10","Feb-13","Feb-18","Aug-19","May-22","Aug-21"]},
+    {topic:"Remedy Reaction",repeats:5,priority:"High",years:["Dec-20","Sep-21","Aug-19","Feb-22","Oct-22"]},
+    {topic:"Anamnesis – Importance",repeats:5,priority:"High",years:["Feb-13","Aug-13","Feb-14","Aug-15","Sep-21"]},
+    {topic:"The Sick",repeats:5,priority:"High",years:["Sep-21","Dec-20","Aug-15","Feb-20","Oct-22"]},
+    {topic:"Record Keeping",repeats:5,priority:"High",years:["Dec-20","Aug-12","Feb-15","Feb-20","Oct-22"]},
+    {topic:"Deflected Current / H.A. Roberts",repeats:5,priority:"High",years:["Feb-09","Aug-10","Aug-12","Dec-20","Jun-23"]},
+    {topic:"Selection of Potency",repeats:5,priority:"High",years:["Feb-22","May-22","Jun-23","Feb-16","Aug-22"]},
+    {topic:"Idiosyncrasy",repeats:5,priority:"High",years:["Feb-09","Aug-09","Feb-13","Aug-16","Jun-23"]},
+    {topic:"Homoeopathic Aggravation",repeats:5,priority:"High",years:["Feb-22","May-22","Aug-16","Aug-17","Dec-20"]},
+    {topic:"Alternating Disease / Medicine",repeats:5,priority:"High",years:["Feb-22","May-22","Aug-16","Dec-22","Jun-23"]},
+    {topic:"Management of Epidemic Disease",repeats:5,priority:"High",years:["Feb-22","May-22","Dec-20","Feb-18","Aug-19"]},
+    {topic:"Posology / Types of Doses",repeats:5,priority:"High",years:["Feb-09","Dec-22","Feb-17","Feb-20","Jan-24"]},
+    {topic:"Diet & Regimen",repeats:5,priority:"High",years:["Aug-16","Feb-18","Aug-18","Aug-19","Jan-24"]},
+    {topic:"Therapeutic Nihilism",repeats:4,priority:"High",years:["Feb-10","Aug-12","Aug-14","May-22"]},
+    {topic:"Genus Epidemicus",repeats:4,priority:"High",years:["Aug-17","Jun-23","Feb-15","Feb-22"]},
+    {topic:"Palliation / Law of Palliation",repeats:4,priority:"High",years:["Aug-09","Aug-12","Feb-14","Aug-15"]},
+    {topic:"Homoeopathicity",repeats:4,priority:"High",years:["Aug-10","Aug-13","Feb-14","Feb-15"]},
+    {topic:"Second Prescription",repeats:4,priority:"High",years:["Dec-20","Sep-21","May-22","Dec-22"]},
+    {topic:"Limitation of Homoeopathy",repeats:4,priority:"High",years:["Feb-15","Jan-24","Sep-21","Aug-16"]},
+    {topic:"Complement / Similar Remedy",repeats:4,priority:"High",years:["Sep-21","Jun-23","Feb-22","Aug-22"]},
+    {topic:"Vital Energy / Vital Principle",repeats:4,priority:"High",years:["Sep-21","Feb-22","Aug-15","Feb-16"]},
+    {topic:"Inductive Logic",repeats:4,priority:"High",years:["Sep-21","May-22","Aug-16","Feb-17"]},
+    {topic:"Intercurrent Remedy",repeats:4,priority:"High",years:["Aug-13","Feb-15","Aug-17","Sep-21"]},
+    {topic:"Constitution – Types & Importance",repeats:4,priority:"High",years:["Jan-24","Oct-22","Feb-16","Aug-19"]},
+    {topic:"Repetition of Remedies",repeats:4,priority:"High",years:["Aug-09","Aug-12","Feb-15","Dec-20"]},
+    {topic:"Individualization",repeats:4,priority:"High",years:["Feb-18","Aug-19","Jun-23","Feb-22"]},
+    {topic:"Analysis / Grading of Symptoms",repeats:4,priority:"High",years:["Feb-16","Aug-18","Aug-19","Sep-21"]},
+    {topic:"Scope of Homoeopathy (5-mark)",repeats:4,priority:"High",years:["Feb-09","Feb-09(KU)","Aug-10","Aug-09"]},
+    {topic:"Modus Operandi of Cure",repeats:4,priority:"High",years:["Aug-10","Aug-11","Feb-15","Feb-17"]},
+    {topic:"Mongrel Sect",repeats:3,priority:"Medium",years:["Feb-09","Aug-16","Feb-20"]},
+    {topic:"Materialism",repeats:3,priority:"Medium",years:["Aug-12","Feb-17","Oct-22"]},
+    {topic:"Dake's Exposition / Therapeutic Methods",repeats:3,priority:"Medium",years:["Feb-14","Sep-21","Oct-22"]},
+    {topic:"Half Spiritual Miasm",repeats:3,priority:"Medium",years:["Feb-22","Jan-24","Aug-22"]},
+    {topic:"Over-Construction Miasm",repeats:3,priority:"Medium",years:["Dec-20","May-22","Aug-17"]},
+    {topic:"Substantialism",repeats:3,priority:"Medium",years:["Aug-10","Feb-16","Feb-22"]},
+    {topic:"Doctrine of Series in Degrees",repeats:3,priority:"Medium",years:["Aug-10","Feb-13","Aug-13"]},
+    {topic:"Clinical Histories",repeats:3,priority:"Medium",years:["Aug-14","Feb-14","Aug-13"]},
+    {topic:"Inner Man",repeats:3,priority:"Medium",years:["Sep-21","Feb-16","Jun-23"]},
+    {topic:"Disease Per Se",repeats:3,priority:"Medium",years:["Feb-13","Aug-15","Sep-21"]},
+    {topic:"Direction of Cure / Hering's Law",repeats:3,priority:"Medium",years:["Aug-10","Feb-13","Aug-13"]},
+    {topic:"Science of Therapeutics",repeats:3,priority:"Medium",years:["Dec-20","Jan-24","May-22"]},
+    {topic:"Local Application / External Application",repeats:3,priority:"Medium",years:["Aug-09","Aug-10","Feb-17"]},
+    {topic:"Simple Substance (5-mark)",repeats:3,priority:"Medium",years:["Aug-09","Feb-10","May-22"]},
+    {topic:"Homoeopathy & Allopathy",repeats:3,priority:"Medium",years:["Dec-20","May-22","Feb-15"]},
+    {topic:"Genius of Homoeopathy (5-mark)",repeats:3,priority:"Medium",years:["Feb-14","Feb-17","Oct-22"]},
+    {topic:"Propagation of Miasms",repeats:2,priority:"Medium",years:["Sep-21","Oct-22"]},
+    {topic:"Trio Miasmatic Medicines",repeats:2,priority:"Medium",years:["Dec-20","Jan-24"]},
+    {topic:"Mixed Miasmatic Disease",repeats:2,priority:"Medium",years:["Jan-24","Aug-19"]},
+    {topic:"Artificial Chronic Disease",repeats:2,priority:"Medium",years:["Jan-24","Aug-10"]},
+    {topic:"Fig Wart Miasm / Sycotic Fig Wart",repeats:3,priority:"Medium",years:["Jun-23","Jan-24","Oct-22"]},
+    {topic:"Second Best Remedy",repeats:3,priority:"Medium",years:["Aug-17","Oct-22","Aug-19"]},
+    {topic:"Expectant Treatment",repeats:2,priority:"Medium",years:["Aug-14","Sep-21"]},
+    {topic:"Epidemic Remedy",repeats:2,priority:"Medium",years:["Aug-13","Feb-14"]},
+    {topic:"Antidote",repeats:2,priority:"Medium",years:["Feb-10","Dec-20"]},
+    {topic:"Knowledge of Disease / Medicine",repeats:3,priority:"Medium",years:["Sep-21","Feb-22","Jan-24"]},
+    {topic:"Influx",repeats:2,priority:"Medium",years:["Feb-18","Feb-14"]},
+    {topic:"Drug Proving",repeats:3,priority:"Medium",years:["Aug-09","Feb-17","Aug-19"]},
+    {topic:"Animal Magnetism / Mesmerism",repeats:4,priority:"High",years:["Dec-20","Aug-10","Aug-11","Aug-16"]},
+    {topic:"Factors Modifying Health",repeats:4,priority:"High",years:["Feb-13","Aug-14","Feb-15","Aug-18"]},
+    {topic:"Spread of Homoeopathy in India",repeats:3,priority:"Medium",years:["Aug-11","Feb-15","Feb-20"]},
+    {topic:"Pseudo-Chronic Disease",repeats:3,priority:"Medium",years:["Aug-10","Aug-12","Feb-17"]},
+    {topic:"Organon – Construction / Editions",repeats:3,priority:"Medium",years:["Feb-22","Aug-11","Feb-16"]},
+    {topic:"Antipathy / Merits of Antipathy",repeats:4,priority:"High",years:["Aug-09","Feb-13","Aug-14","Feb-20"]},
+    {topic:"Recovery",repeats:3,priority:"Medium",years:["Dec-22","Sep-21","Feb-16"]},
+    {topic:"Homoeopathic Prophylaxis",repeats:4,priority:"High",years:["Aug-09","Feb-13","Aug-14","Aug-17"]},
+    {topic:"Concept of Health",repeats:3,priority:"Medium",years:["Aug-18","Sep-21","Oct-22"]},
+    {topic:"Dr. Boenninghausen – Contributions",repeats:3,priority:"Medium",years:["Aug-11","Feb-15","Aug-19"]},
+    {topic:"Dr. Hering – Contributions",repeats:3,priority:"Medium",years:["Feb-15","May-22","Aug-17"]},
+    {topic:"LM / 50 Millesimal Potency",repeats:5,priority:"High",years:["Feb-22","May-22","Aug-18","Aug-19","Jan-24"]},
+  ],
+  "2": [
+    {topic:"Cure",repeats:5,priority:"High",years:["Feb-10","Aug-09","Feb-09(KW)","Dec-20(LR)","Aug-13"]},
+    {topic:"Totality of Symptoms",repeats:5,priority:"High",years:["Dec-20","Feb-15","Aug-16","Dec-20(LR)","Feb-22"]},
+    {topic:"Metastasis",repeats:5,priority:"High",years:["Feb-10","Jun-23","Jan-24","Dec-20","Aug-19"]},
+    {topic:"Complement / Complementary Remedy",repeats:5,priority:"High",years:["May-22","Jun-23","Jan-24","Aug-19","Sep-21"]},
+    {topic:"Law of Growth / Direction of Growth",repeats:5,priority:"High",years:["Aug-10","Feb-10","May-22","Jun-23","Aug-18"]},
+    {topic:"Palliation",repeats:6,priority:"High",years:["Feb-09","Aug-09","Feb-12","Aug-12","Feb-22","Dec-20"]},
+    {topic:"Suppression",repeats:5,priority:"High",years:["Dec-20","Feb-22","May-22","Aug-09","Oct-22"]},
+    {topic:"Temperament",repeats:5,priority:"High",years:["Aug-09","Feb-10","Dec-22","May-22","Oct-22"]},
+    {topic:"Secondary Action",repeats:5,priority:"High",years:["Dec-20","Feb-22","May-22","Aug-18","Jan-24"]},
+    {topic:"Posology",repeats:5,priority:"High",years:["Feb-09","Dec-22","Oct-22","Feb-15","Jan-24"]},
+    {topic:"Characteristic Symptom",repeats:5,priority:"High",years:["Dec-20(LR)","Dec-22","Jun-23","Aug-12","Feb-22"]},
+    {topic:"Isopathy",repeats:5,priority:"High",years:["Dec-20","Feb-22","May-22","Aug-10","Aug-12"]},
+    {topic:"Apsoric / Apsoric Remedy",repeats:6,priority:"High",years:["Feb-09","Feb-15","Aug-21","Feb-22","Jan-24","Oct-22"]},
+    {topic:"Indisposition",repeats:5,priority:"High",years:["Aug-09","Aug-10","Aug-11","Jan-24","Feb-17"]},
+    {topic:"Constitution",repeats:4,priority:"High",years:["Dec-20","Feb-22","May-22","Oct-22"]},
+    {topic:"Primary Action",repeats:4,priority:"High",years:["Feb-22","May-22","Oct-22","Aug-16"]},
+    {topic:"Second Best Remedy",repeats:4,priority:"High",years:["Feb-22","Jan-24","Aug-21","Aug-17"]},
+    {topic:"Trinity of Life",repeats:5,priority:"High",years:["Feb-10","Aug-12","Feb-13","Aug-18","Dec-20"]},
+    {topic:"Tolle Causum",repeats:4,priority:"High",years:["Sep-21","Dec-20","Jun-23","Aug-19"]},
+    {topic:"Recovery",repeats:4,priority:"High",years:["Feb-09","Sep-21","Dec-20","Feb-13"]},
+    {topic:"Vis Medicatrix Naturae",repeats:3,priority:"Medium",years:["Sep-21","Dec-20","Feb-10"]},
+    {topic:"Idiosyncrasy",repeats:4,priority:"High",years:["Feb-09","Aug-09","Feb-22","Dec-20(LR)"]},
+    {topic:"Keynote Symptom",repeats:4,priority:"High",years:["Feb-09","Aug-12","Feb-14","Aug-15"]},
+    {topic:"Immunity / True Immunity",repeats:4,priority:"High",years:["Aug-12","Feb-13","Feb-15","Sep-21"]},
+    {topic:"Hering's Law of Cure",repeats:4,priority:"High",years:["Aug-12","Feb-13","Aug-17","May-22"]},
+    {topic:"Anamnesis",repeats:4,priority:"High",years:["Feb-20","Aug-17","Feb-19","Jan-24"]},
+    {topic:"Miasm",repeats:3,priority:"Medium",years:["Feb-09","Aug-09","Aug-15"]},
+    {topic:"Spurious Immunity",repeats:3,priority:"Medium",years:["Sep-21","Dec-20","Feb-17"]},
+    {topic:"Inner Man",repeats:4,priority:"High",years:["Sep-21","Dec-20","Feb-16","Jun-23"]},
+    {topic:"Vital Principle",repeats:3,priority:"Medium",years:["Sep-21","Aug-09","Aug-15"]},
+    {topic:"Dake's Phrases",repeats:2,priority:"Medium",years:["Sep-21","Dec-20"]},
+    {topic:"Placebo",repeats:3,priority:"Medium",years:["Aug-12","Aug-15","Feb-09"]},
+    {topic:"Day Book",repeats:2,priority:"Medium",years:["Aug-12","Aug-15"]},
+    {topic:"Acute Disease / Acute Miasm",repeats:4,priority:"High",years:["Feb-22","Aug-11","Aug-13","Dec-20(LR)"]},
+    {topic:"Genus Epidemicus",repeats:3,priority:"Medium",years:["Dec-20","Feb-15","Jun-23"]},
+    {topic:"Alternating Disease",repeats:3,priority:"Medium",years:["Feb-15","Feb-17","Aug-19"]},
+    {topic:"Disease Per Se",repeats:3,priority:"Medium",years:["Feb-10","Jun-23","Sep-21"]},
+    {topic:"Rational Medicine",repeats:4,priority:"High",years:["Feb-16","Feb-17","Jun-23","May-22"]},
+    {topic:"Idealism / Materialism",repeats:3,priority:"Medium",years:["Aug-12","Dec-22","Oct-22"]},
+    {topic:"St. Anthony's Fire",repeats:3,priority:"Medium",years:["Dec-22","Jan-24","Aug-16"]},
+    {topic:"Double Complex Disease",repeats:3,priority:"Medium",years:["Feb-15","Aug-12","Sep-21"]},
+    {topic:"Negative General",repeats:3,priority:"Medium",years:["Feb-16","Sep-21","Aug-19"]},
+    {topic:"Occidental Psora",repeats:3,priority:"Medium",years:["Jun-23","Jan-24","Oct-22"]},
+    {topic:"Fig Wart / Fig Wart Stigma",repeats:3,priority:"Medium",years:["Jun-23","Jan-24","Oct-22"]},
+    {topic:"Baths",repeats:3,priority:"Medium",years:["Dec-20","Jan-24","Dec-20(LR)"]},
+    {topic:"Diagnosis",repeats:3,priority:"Medium",years:["Feb-09","Feb-14","Aug-14"]},
+    {topic:"Lord Francis Bacon",repeats:3,priority:"Medium",years:["Feb-10","Feb-15","Jun-23"]},
+    {topic:"Moral Remedy",repeats:3,priority:"Medium",years:["Feb-17","Aug-17","Aug-18"]},
+    {topic:"Schein Symptoms",repeats:3,priority:"Medium",years:["Aug-11","Aug-15","Feb-18"]},
+    {topic:"Chinese Medicine",repeats:3,priority:"Medium",years:["Jun-23","Jan-24","May-22"]},
+    {topic:"Intermittent Disease",repeats:3,priority:"Medium",years:["Feb-22","Aug-11","Dec-20(LR)"]},
+    {topic:"Sole Indication of Remedy",repeats:2,priority:"Low",years:["Dec-20","May-22"]},
+    {topic:"Drug",repeats:2,priority:"Low",years:["Feb-22","Oct-22"]},
+    {topic:"General / Special Stimuli",repeats:2,priority:"Low",years:["Dec-20","Feb-22"]},
+    {topic:"Diathesis",repeats:2,priority:"Low",years:["Feb-17","Aug-18"]},
+    {topic:"Minimum Dose",repeats:2,priority:"Low",years:["Feb-10","Feb-14"]},
+    {topic:"Spurious Syphilis",repeats:2,priority:"Low",years:["Oct-22","Aug-17"]},
+    {topic:"Determinative Symptoms",repeats:2,priority:"Low",years:["Jan-24","Dec-22"]},
+    {topic:"Disease Aggravation",repeats:3,priority:"Medium",years:["Feb-22","Oct-22","Aug-16"]},
+    {topic:"Pathological Symptoms",repeats:3,priority:"Medium",years:["Dec-20","Feb-22","Aug-16"]},
+    {topic:"Galen / Contribution",repeats:2,priority:"Low",years:["Feb-13","Feb-14"]},
+    {topic:"Curantur / Curentur",repeats:1,priority:"Low",years:["Jan-24"]},
+    {topic:"Materia Medica Pura",repeats:1,priority:"Low",years:["Jan-24"]},
+  ]
+};
+
+/* ═══════════════════════ STATE ═══════════════════════ */
+let activeTab = "15";
+let activeFreq = "all";
+let searchQ = "";
+let sortDesc = true;
+let expandedCards = new Set();
+
+/* ═══════════════════════ INIT ═══════════════════════ */
+window.addEventListener('DOMContentLoaded', () => {
+  updateHeaderStats();
+  updateTabCounts();
+  render();
+});
+
+function updateHeaderStats() {
+  let total=0, appear=0, high=0;
+  ["15","5","2"].forEach(k => {
+    DATA[k].forEach(q => {
+      total++; appear += q.repeats;
+      if(q.priority==="High") high++;
+    });
+  });
+  animCount('totalTopics', total);
+  animCount('totalAppear', appear);
+  animCount('highPriority', high);
+}
+
+function updateTabCounts() {
+  ["15","5","2"].forEach(k => {
+    document.getElementById('cnt-'+k).textContent = DATA[k].length;
+  });
+}
+
+function animCount(id, target) {
+  const el = document.getElementById(id);
+  let start = 0;
+  const step = Math.ceil(target / 30);
+  const t = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = start;
+    if(start >= target) clearInterval(t);
+  }, 30);
+}
+
+/* ═══════════════════════ CONTROLS ═══════════════════════ */
+function setTab(t) {
+  activeTab = t;
+  expandedCards.clear();
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  document.getElementById('searchInput').value = '';
+  searchQ = '';
+  applyFilters();
+}
+
+function setFreq(f, el) {
+  activeFreq = f;
+  document.querySelectorAll('.fpill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+
+function toggleSort() {
+  sortDesc = !sortDesc;
+  document.getElementById('sortLabel').textContent = sortDesc ? 'Freq ↓' : 'Freq ↑';
+  applyFilters();
+}
+
+function applyFilters() {
+  searchQ = document.getElementById('searchInput').value.toLowerCase();
+  render();
+}
+
+function getFiltered() {
+  let list = [...DATA[activeTab]];
+  if(searchQ) list = list.filter(q => q.topic.toLowerCase().includes(searchQ));
+  if(activeFreq !== 'all') {
+    list = list.filter(q => {
+      if(activeFreq === '6+') return q.repeats >= 6;
+      if(activeFreq === '4-5') return q.repeats >= 4 && q.repeats <= 5;
+      if(activeFreq === '3') return q.repeats === 3;
+      if(activeFreq === '1-2') return q.repeats <= 2;
+    });
+  }
+  list.sort((a,b) => sortDesc ? b.repeats - a.repeats : a.repeats - b.repeats);
+  return list;
+}
+
+/* ═══════════════════════ RENDER ═══════════════════════ */
+function render() {
+  const list = getFiltered();
+  const totalAppear = list.reduce((s,q) => s+q.repeats, 0);
+  document.getElementById('showCount').textContent = list.length;
+  document.getElementById('showAppear').textContent = totalAppear;
+
+  const wrap = document.getElementById('cardsWrap');
+
+  if(list.length === 0) {
+    wrap.innerHTML = `<div class="empty">
+      <div class="empty-icon">🔍</div>
+      <h3>No topics found</h3>
+      <p>Try a different search or filter</p>
+    </div>`;
+    return;
+  }
+
+  const sectionMap = {"15":"Essay Questions","5":"Short Notes","2":"Short Answers"};
+  let html = `<div class="section-header">
+    <div class="section-line"></div>
+    <div class="section-title">${sectionMap[activeTab]}</div>
+    <div class="section-line"></div>
+  </div><div class="cards">`;
+
+  list.forEach((q,i) => {
+    const id = `card-${activeTab}-${i}`;
+    const isOpen = expandedCards.has(id);
+    const pb = q.priority === 'High' ? 'pb-high' : q.priority === 'Medium' ? 'pb-med' : 'pb-low';
+    const dotCls = q.priority === 'High' ? 'dot-high' : q.priority === 'Medium' ? 'dot-med' : 'dot-low';
+    const repCls = q.priority === 'High' ? 'high' : q.priority === 'Medium' ? 'med' : 'low';
+    const valCls = q.priority === 'High' ? 'rose' : q.priority === 'Medium' ? 'amber' : 'green';
+
+    const yearChips = q.years.map(y => `<span class="year-chip">${y}</span>`).join('');
+
+    html += `<div class="card ${isOpen?'expanded':''}" id="${id}" style="animation-delay:${i*0.03}s">
+      <div class="card-head" onclick="toggleCard('${id}')">
+        <div class="card-left">
+          <div class="priority-dot ${dotCls}"></div>
+          <div class="card-topic">${q.topic}</div>
+        </div>
+        <div class="card-right">
+          <span class="rep-badge ${repCls}">${q.repeats}×</span>
+          <div class="chevron ${isOpen?'open':''}">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="card-body ${isOpen?'open':''}">
+        <div class="card-inner">
+          <div class="divider"></div>
+          <div class="info-grid">
+            <div class="info-box">
+              <div class="ib-label">Repeats</div>
+              <div class="ib-val ${valCls}">${q.repeats} times</div>
+            </div>
+            <div class="info-box">
+              <div class="ib-label">Priority</div>
+              <div class="ib-val ${valCls}">${q.priority}</div>
+            </div>
+          </div>
+          <div class="info-box" style="margin-bottom:12px">
+            <div class="ib-label">Mark Type</div>
+            <div class="ib-val violet">${activeTab} Marks · ${sectionMap[activeTab]}</div>
+          </div>
+          <div class="years-label">Appeared in exams</div>
+          <div class="years-wrap">${yearChips}</div>
+        </div>
+      </div>
+    </div>`;
+  });
+
+  html += '</div>';
+  wrap.innerHTML = html;
+}
+
+function toggleCard(id) {
+  if(expandedCards.has(id)) expandedCards.delete(id);
+  else expandedCards.add(id);
+
+  const card = document.getElementById(id);
+  const body = card.querySelector('.card-body');
+  const chevron = card.querySelector('.chevron');
+  const isOpen = expandedCards.has(id);
+
+  card.classList.toggle('expanded', isOpen);
+  body.classList.toggle('open', isOpen);
+  chevron.classList.toggle('open', isOpen);
+}
+</script>
+</body>
+</html>
